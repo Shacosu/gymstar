@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { Navbar } from "../components/Navbar";
 import { HeroSection } from "../components/HeroSection";
 import { AboutSection } from "../components/AboutSection";
@@ -37,6 +37,18 @@ export default function Home() {
   const [jojoTrail, setJojoTrail] = useState<
     { x: number; y: number; char: string; id: number }[]
   >([]);
+
+  const [toasts, setToasts] = useState<
+    { id: number; type: "success" | "error"; message: string }[]
+  >([]);
+
+  const pushToast = (type: "success" | "error", message: string) => {
+    const id = Date.now() + Math.random();
+    setToasts((prev) => [...prev, { id, type, message }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 3200);
+  };
 
   const handleGlobalClick = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -80,7 +92,14 @@ export default function Home() {
         <BenefitsSection />
         <FirstSessionSection />
         <FaqSection />
-        <ContactSection />
+        <ContactSection
+          onSuccessToast={() =>
+            pushToast(
+              "success",
+              "Tu mensaje se registro correctamente (demo). Te responderemos pronto."
+            )
+          }
+        />
       </main>
       <Footer />
 
@@ -113,10 +132,34 @@ export default function Home() {
         </motion.div>
       ))}
 
+      {/* Toasts estilo JoJo */}
+      <div className="pointer-events-none fixed top-4 right-4 z-50 flex max-w-xs flex-col items-end gap-3 sm:max-w-sm">
+        <AnimatePresence>
+          {toasts.map((toast) => (
+            <motion.div
+              key={toast.id}
+              initial={{ opacity: 0, x: 40, scale: 0.9 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 40, scale: 0.9 }}
+              transition={{ duration: 0.25 }}
+              className={`pointer-events-auto flex items-start gap-3 rounded-2xl border px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] shadow-[0_0_26px_rgba(15,23,42,0.95)] ${toast.type === "success"
+                ? "border-emerald-400/70 bg-emerald-500/15 text-emerald-200"
+                : "border-rose-400/70 bg-rose-500/15 text-rose-200"
+                }`}
+            >
+              <span className="mt-[1px] text-[0.9rem]">
+                {toast.type === "success" ? "✦" : "✖"}
+              </span>
+              <span className="text-[0.7rem] leading-relaxed">{toast.message}</span>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+
       <button
         type="button"
         onClick={scrollToContact}
-        className="fixed bottom-0 right-4 z-40 inline-flex items-center justify-center rounded-full bg-violet-500 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-zinc-50 shadow-[0_0_30px_rgba(139,92,246,0.9)] transition hover:bg-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 sm:hidden"
+        className="fixed bottom-4 right-4 z-40 inline-flex items-center justify-center rounded-full bg-violet-500 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-zinc-50 shadow-[0_0_30px_rgba(139,92,246,0.9)] transition hover:bg-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
       >
         Reservar
       </button>
@@ -126,7 +169,7 @@ export default function Home() {
         target="_blank"
         rel="noreferrer"
         title="Contactar a GymStar por Instagram"
-        className="fixed bottom-10 right-4 z-40 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-zinc-50 shadow-[0_0_26px_rgba(79,70,229,0.8)] transition hover:brightness-110"
+        className="fixed bottom-14 right-4 z-40 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-zinc-50 shadow-[0_0_26px_rgba(79,70,229,0.8)] transition hover:brightness-110"
       >
         <img src="/assets/instagram.png" alt="Instagram" title="Logo de Instagram" className="w-4 h-4 filter invert" />
         Contactanos

@@ -4,7 +4,11 @@ import { MapPin, Instagram } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
-export function ContactSection() {
+type ContactSectionProps = {
+  onSuccessToast?: () => void;
+};
+
+export function ContactSection({ onSuccessToast }: ContactSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -16,6 +20,9 @@ export function ContactSection() {
     setTimeout(() => {
       setIsSubmitting(false);
       setSuccess(true);
+      if (onSuccessToast) {
+        onSuccessToast();
+      }
     }, 800);
   };
 
@@ -74,6 +81,7 @@ export function ContactSection() {
                   type="text"
                   className="w-full rounded-md border border-zinc-700 bg-zinc-900/80 px-3 py-2 text-sm text-zinc-50 outline-none ring-0 transition focus:border-violet-400 focus:ring-1 focus:ring-violet-400"
                   required
+                  placeholder="Escribe tu nombre"
                 />
               </div>
               <div className="space-y-1 text-sm">
@@ -86,6 +94,7 @@ export function ContactSection() {
                   type="email"
                   className="w-full rounded-md border border-zinc-700 bg-zinc-900/80 px-3 py-2 text-sm text-zinc-50 outline-none ring-0 transition focus:border-violet-400 focus:ring-1 focus:ring-violet-400"
                   required
+                  placeholder="Escribe tu correo"
                 />
               </div>
             </div>
@@ -97,6 +106,7 @@ export function ContactSection() {
                 id="mensaje"
                 name="mensaje"
                 rows={4}
+                placeholder="Escribe tu mensaje"
                 className="w-full rounded-md border border-zinc-700 bg-zinc-900/80 px-3 py-2 text-sm text-zinc-50 outline-none ring-0 transition focus:border-violet-400 focus:ring-1 focus:ring-violet-400"
                 required
               />
@@ -122,18 +132,6 @@ export function ContactSection() {
                 </motion.button>
               </div>
             </div>
-            <AnimatePresence>
-              {success && (
-                <motion.p
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  className="text-xs text-emerald-400"
-                >
-                  Mensaje enviado (demo). Pronto integraremos el envio real.
-                </motion.p>
-              )}
-            </AnimatePresence>
           </form>
         </div>
 
@@ -142,7 +140,7 @@ export function ContactSection() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
               Mapa
             </p>
-            <div className="mt-3 flex-1 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+            <div className="mt-3 h-64 md:h-full overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 sm:h-72">
               <iframe
                 title="Mapa GymStar"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d587.6960714673227!2d-70.78341315909776!3d-33.56607880719984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662dd8dfad5233d%3A0x72e19335d37d6128!2sGymStar!5e0!3m2!1ses-419!2scl!4v1763080847759!5m2!1ses-419!2scl"

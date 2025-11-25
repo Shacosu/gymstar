@@ -1,3 +1,5 @@
+import { Dot } from "lucide-react";
+
 const benefits = [
   "Atencion personalizada en grupos pequenos.",
   "Entrenamientos guiados y planificados.",
@@ -25,10 +27,8 @@ export function BenefitsSection() {
               key={item}
               className="relative flex items-start gap-3 rounded-2xl border border-violet-500/25 bg-zinc-950/80 px-4 py-3 text-left shadow-[0_0_22px_rgba(15,23,42,0.9)]"
             >
-              <span className="mt-1 flex h-6 w-6 items-center justify-center rounded-full bg-violet-500/20 text-[0.9rem] text-violet-200">
-                •
-              </span>
-              <span className="text-[0.9rem] leading-relaxed">{item}</span>
+              <Dot className="h-6 w-6" />
+              <span className="text-[0.95rem] leading-relaxed">{item}</span>
             </li>
           ))}
         </ul>

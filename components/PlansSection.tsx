@@ -67,8 +67,8 @@ export function PlansSection() {
                 </div>
                 <div className="mt-4 flex items-end justify-between gap-4">
                   <p className="text-lg font-bold text-violet-100">{plan.price}</p>
-                  <div className="flex items-center gap-2 text-right text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-zinc-300">
-                    <Sparkles className="h-3 w-3 text-violet-200" />
+                  <div className="flex items-center gap-2 text-right text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-zinc-300 ">
+                    <Sparkles className="h-6 w-6 text-violet-200" />
                     <div className="rounded-full border border-violet-400/70 bg-zinc-950/90 px-3 py-1">
                       Cupos limitados
                     </div>

@@ -90,7 +90,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => scrollToSection("contacto")}
-            className="hidden rounded-full bg-violet-500 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-zinc-50 shadow-[0_0_25px_rgba(139,92,246,0.75)] transition hover:bg-violet-400 hover:shadow-[0_0_40px_rgba(196,181,253,0.9)] sm:block"
+            className="rounded-full bg-violet-500 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-zinc-50 shadow-[0_0_25px_rgba(139,92,246,0.75)] transition hover:bg-violet-400 hover:shadow-[0_0_40px_rgba(196,181,253,0.9)]"
           >
             Reservar
           </button>

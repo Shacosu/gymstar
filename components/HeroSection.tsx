@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { Clock } from "lucide-react";
 import { motion } from "motion/react";
 
 export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[80vh] items-start justify-center overflow-hidden bg-zinc-950 px-4 pb-16 pt-16 sm:px-6 lg:px-8"
+      className="relative flex lg:min-h-screen min-h-[80vh] items-center justify-center overflow-hidden bg-zinc-950 px-4 py-16 sm:px-6 lg:px-8"
     >
       <div className="pointer-events-none absolute inset-0 opacity-75">
         <Image
@@ -25,16 +26,15 @@ export function HeroSection() {
         <div className="absolute bottom-6 right-4 flex flex-col items-end gap-1 text-[2.2rem] font-black tracking-[0.32em] text-violet-200/55">
           <span>ド</span>
           <span>ド</span>
-          <span>ド</span>
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center gap-8 text-center md:items-center md:text-left">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center gap-10 text-center md:flex-row md:items-center md:justify-between md:text-left">
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          className="w-full max-w-4xl space-y-6"
+          className="w-full max-w-2xl space-y-6"
         >
           <div className="space-y-6">
             <p className="hidden items-center gap-2 rounded-full border border-violet-400/70 bg-black/70 px-4 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-violet-100 shadow-[0_0_30px_rgba(139,92,246,0.95)] sm:inline-flex">
@@ -42,11 +42,14 @@ export function HeroSection() {
               Fuerza &amp; hipertrofia en Ciudad Satélite
             </p>
 
-            <h1 className="max-w-3xl text-balance text-3xl font-extrabold leading-[1.08] tracking-tight text-zinc-50 drop-shadow-[0_0_18px_rgba(0,0,0,0.9)] sm:text-5xl lg:text-6xl">
-              Entrenamiento de fuerza e hipertrofia en Ciudad Satelite
+            <h1 className="max-w-4xl lg:text-start text-center text-4xl font-extrabold leading-[1.09] tracking-tight text-zinc-50 drop-shadow-[0_0_18px_rgba(0,0,0,0.9)] sm:text-5xl lg:text-6xl">
+              <span className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-violet-200 bg-clip-text text-transparent">
+                GymStar
+              </span>{" "}
+              <span className="text-zinc-100 block"> Conviertete en un <span className="text-violet-200">Jojo</span> con entrenamiento de fuerza e hipertrofia</span>
             </h1>
 
-            <p className="max-w-xl text-balance text-[0.8rem] leading-relaxed text-zinc-200 sm:text-base">
+            <p className="max-w-2xl text-pretty text-[0.85rem] leading-relaxed text-zinc-300 sm:text-base opacity-75">
               GymStar es un gimnasio de barrio en Maipu con entrenamientos planificados, guiados y supervisados para que ganes fuerza y masa muscular sin perder tiempo.
             </p>
 
@@ -83,25 +86,68 @@ export function HeroSection() {
                 Ver planes y precios
               </button>
             </div>
-            <div className="mt-4 flex flex-col gap-2 text-[0.75rem] text-zinc-200 sm:flex-row sm:items-center sm:gap-6">
-              <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-1.5">
-                <span className="text-base font-extrabold tracking-tight text-violet-100 sm:text-lg">40+</span>
-                <span className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-zinc-400">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.75rem] text-zinc-200 sm:justify-start">
+              <div className="flex items-center gap-1.5 text-xs sm:text-[0.75rem]">
+                <span className="text-sm font-extrabold tracking-tight text-violet-100 sm:text-base">40+</span>
+                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-zinc-400">
                   Miembros activos
                 </span>
               </div>
-              <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-1.5">
-                <span className="text-base font-extrabold tracking-tight text-violet-100 sm:text-lg">16</span>
-                <span className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-zinc-400">
+              <div className="flex items-center gap-1.5 text-xs sm:text-[0.75rem]">
+                <span className="text-sm font-extrabold tracking-tight text-violet-100 sm:text-base">16</span>
+                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-zinc-400">
                   Sesiones por semana
                 </span>
               </div>
-              <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-1.5">
-                <span className="text-base font-extrabold tracking-tight text-violet-100 sm:text-lg">3+</span>
-                <span className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-zinc-400">
+              <div className="flex items-center gap-1.5 text-xs sm:text-[0.75rem]">
+                <span className="text-sm font-extrabold tracking-tight text-violet-100 sm:text-base">3+</span>
+                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-zinc-400">
                   Años entrenando alumnos
                 </span>
               </div>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mt-6 hidden w-full max-w-sm md:mt-0 md:block"
+        >
+          <div className="relative overflow-hidden rounded-3xl border border-violet-400/40 bg-black/75 p-5 shadow-[0_0_40px_rgba(139,92,246,0.55)] backdrop-blur transition-transform transition-shadow duration-300 hover:-translate-y-1 hover:border-violet-300/60 hover:shadow-[0_0_55px_rgba(139,92,246,0.75)]">
+            <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-violet-500/20 blur-3xl" />
+            <div className="pointer-events-none absolute -left-16 bottom-0 h-32 w-32 rounded-full bg-pink-500/10 blur-3xl" />
+            <div className="pointer-events-none absolute right-4 top-4 h-8 w-8 -rotate-6 rounded-xl border border-violet-400/60 bg-violet-500/10" />
+
+            <div className="relative space-y-3 text-left text-sm text-zinc-100">
+              <div className="inline-flex items-center gap-2 rounded-full bg-zinc-900/60 px-3 py-1.5">
+                <Clock className="h-3.5 w-3.5 text-violet-300" />
+                <p className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-violet-200 bg-[length:200%_200%] bg-clip-text text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-transparent motion-safe:animate-[pulse_2.6s_ease-in-out_infinite]">
+                  Horarios principales
+                </p>
+              </div>
+              <p className="text-xs text-zinc-200">
+                Lunes a viernes: <span className="font-semibold text-zinc-50">9:00 y 11:00 · 18:00 y 20:00</span>
+              </p>
+              <p className="text-xs text-zinc-200">
+                Sabado, domingo y festivos: <span className="font-semibold text-zinc-50">9:00 y 11:00</span>
+              </p>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById("horarios");
+                  if (!el) return;
+                  const navOffset = 80;
+                  const rect = el.getBoundingClientRect();
+                  const offsetTop = window.scrollY + rect.top - navOffset;
+                  window.scrollTo({ top: offsetTop, behavior: "smooth" });
+                }}
+                className="mt-3 inline-flex items-center justify-center rounded-full border border-violet-400/70 bg-zinc-950/80 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-violet-100 transition hover:bg-violet-500/20"
+              >
+                Ver detalles de horarios
+              </button>
             </div>
           </div>
         </motion.div>
